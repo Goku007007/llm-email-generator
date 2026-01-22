@@ -1,4 +1,4 @@
-import { sendEmailViaAPI } from './server/services/emailSenderGmailAPI.js';
+import { sendEmailViaAPI } from '../server/services/emailSenderGmailAPI.js';
 
 console.log('🧪 Testing email send via Gmail API...\n');
 

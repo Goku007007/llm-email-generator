@@ -6,7 +6,7 @@
  * 10-12 words per line.
  */
 
-import { composeEmail } from './server/services/emailComposer.js';
+import { composeEmail } from '../server/services/emailComposer.js';
 
 async function testLineLength() {
     console.log('🧪 Testing Email Composer - 10-12 Words Per Line Rule\n');

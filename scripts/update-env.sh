@@ -2,7 +2,8 @@
 
 # Helper script to update .env with OSINT configuration
 
-ENV_FILE="/Users/gokulananth/Downloads/Vibe Coding Projects/Email Manager and Sender/.env"
+PROJECT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
+ENV_FILE="$PROJECT_DIR/.env"
 
 echo "🔧 Adding OSINT configuration to .env..."
 

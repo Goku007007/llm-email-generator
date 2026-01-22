@@ -1,4 +1,4 @@
-import { formatPlainMobileEmail } from './server/utils/emailWrapping.js';
+import { formatPlainMobileEmail } from '../server/utils/emailWrapping.js';
 
 // Test with the exact content structure GPT generates
 const testEmail = `Hi Sarah,

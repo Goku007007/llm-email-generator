@@ -3,7 +3,7 @@
  * Testing with a different company and role
  */
 
-import { composeEmail } from './server/services/emailComposer.js';
+import { composeEmail } from '../server/services/emailComposer.js';
 
 async function testDifferentScenario() {
     console.log('🧪 Test #3 - Different Company & Role\n');

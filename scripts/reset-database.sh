@@ -5,6 +5,10 @@ echo "━━━━━━━━━━━━━━━━━━━━━━━━�
 
 # Stop the server if running
 echo "⏸️  Stopping server (if running)..."
+
+# Ensure we are in project root (if run from scripts dir)
+cd "$(dirname "$0")/.." || exit 1
+
 pkill -f "node server/index.js" 2>/dev/null || true
 
 # Wait a moment for processes to stop

@@ -3,7 +3,7 @@
  */
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import env from './server/config/env.js';
+import env from '../server/config/env.js';
 
 const genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY);
 

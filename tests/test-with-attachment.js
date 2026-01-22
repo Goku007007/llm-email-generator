@@ -1,4 +1,4 @@
-import { sendEmail } from './server/services/emailSender.js';
+import { sendEmail } from '../server/services/emailSender.js';
 
 console.log('🧪 Testing email send with PDF attachment...\n');
 

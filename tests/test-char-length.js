@@ -6,7 +6,7 @@
  * 60-70 characters per line.
  */
 
-import { composeEmail } from './server/services/emailComposer.js';
+import { composeEmail } from '../server/services/emailComposer.js';
 
 async function testCharLength() {
     console.log('🧪 Testing Email Composer - 60-70 Characters Per Line Rule\n');

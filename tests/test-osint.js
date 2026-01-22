@@ -8,7 +8,7 @@
  *   node test-osint.js
  */
 
-import { findPeopleOSINT, validatePerson, extractContacts } from './server/services/osintPeopleFinder.js';
+import { findPeopleOSINT, validatePerson, extractContacts } from '../server/services/osintPeopleFinder.js';
 
 console.log('🧪 Testing OSINT People Finder Service\n');
 console.log('='.repeat(80));

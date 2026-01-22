@@ -1,4 +1,4 @@
-import { formatPlainMobileEmail } from './server/utils/emailWrapping.js';
+import { formatPlainMobileEmail } from '../server/utils/emailWrapping.js';
 
 const testEmail = `Hi Sarah,
 

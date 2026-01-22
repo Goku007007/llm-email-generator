@@ -8,8 +8,8 @@
  * 4. Character count validation
  */
 
-import { composeEmail } from './server/services/emailComposer.js';
-import env from './server/config/env.js';
+import { composeEmail } from '../server/services/emailComposer.js';
+import env from '../server/config/env.js';
 
 async function testOpenAIAPI() {
     console.log('🧪 COMPREHENSIVE OpenAI API TEST\n');

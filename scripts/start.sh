@@ -13,26 +13,16 @@ BLUE='\033[0;34m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-# Project directory
-PROJECT_DIR="/Users/gokulananth/Downloads/Vibe Coding Projects/Email Manager and Sender"
+# Project directory (resolve absolute path relative to script)
+PROJECT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
 
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo -e "${GREEN}🚀 Starting Email Outreach Manager...${NC}"
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo ""
 
-# Check if project directory exists
-if [ ! -d "$PROJECT_DIR" ]; then
-    echo -e "${RED}❌ Error: Project directory not found!${NC}"
-    echo "Expected: $PROJECT_DIR"
-    echo ""
-    echo "Press any key to exit..."
-    read -n 1
-    exit 1
-fi
-
 # Navigate to project directory
-cd "$PROJECT_DIR"
+cd "$PROJECT_DIR" || exit 1
 
 # Check if node_modules exists
 if [ ! -d "node_modules" ]; then

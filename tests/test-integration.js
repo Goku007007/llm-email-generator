@@ -1,4 +1,4 @@
-import { composeEmail } from './server/services/emailComposer.js';
+import { composeEmail } from '../server/services/emailComposer.js';
 
 console.log('========== INTEGRATION TEST ==========\n');
 console.log('✅ emailComposer.js imports successfully');

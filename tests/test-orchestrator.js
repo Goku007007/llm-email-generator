@@ -7,7 +7,7 @@
  * Usage: node test-orchestrator.js
  */
 
-import { autoDiscoverAndCompose } from './server/services/autoDiscoveryOrchestrator.js';
+import { autoDiscoverAndCompose } from '../server/services/autoDiscoveryOrchestrator.js';
 
 console.log('🧪 Testing Auto Discovery Orchestrator\n');
 console.log('='.repeat(80));

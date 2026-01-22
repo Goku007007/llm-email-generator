@@ -8,7 +8,7 @@
  * This shows what the system/user prompt looks like with real variables.
  */
 
-import { findPeopleOSINT } from './server/services/osintPeopleFinder.js';
+import { findPeopleOSINT } from '../server/services/osintPeopleFinder.js';
 
 console.log('🧪 Testing OSINT with Specific Contact: Nick Roman\n');
 console.log('='.repeat(80));

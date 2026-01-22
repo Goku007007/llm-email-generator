@@ -1,5 +1,5 @@
-import { composeEmail } from './server/services/emailComposer.js';
-import { sendEmail } from './server/services/emailSender.js';
+import { composeEmail } from '../server/services/emailComposer.js';
+import { sendEmail } from '../server/services/emailSender.js';
 import { readFileSync } from 'fs';
 
 console.log('========== MOBILE EMAIL FORMATTING TEST ==========\n');

@@ -1,5 +1,5 @@
-import { sendEmail } from './server/services/emailSender.js';
-import { formatPlainMobileEmail } from './server/utils/emailWrapping.js';
+import { sendEmail } from '../server/services/emailSender.js';
+import { formatPlainMobileEmail } from '../server/utils/emailWrapping.js';
 import { join } from 'path';
 import { existsSync } from 'fs';
 

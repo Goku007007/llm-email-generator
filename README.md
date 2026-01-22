@@ -242,29 +242,19 @@ Sends draft to Gemini with scoring rubric:
 
 ## Project Structure
 
-```
 email-manager-sender/
-├── server/
-│   ├── index.js                    # Express server + routes
-│   ├── config/
-│   │   └── env.js                  # Environment variable loader
+├── server/                 # Express server code
+│   ├── index.js
 │   ├── routes/
-│   │   ├── emails.js               # Email CRUD + AI review endpoint
-│   │   ├── contacts.js             # Contact management
-│   │   └── settings.js             # User settings + OAuth
 │   ├── services/
-│   │   ├── emailComposer.js        # GPT-4o-mini integration
-│   │   ├── emailSender.js          # Gmail APIClient
-│   │   ├── scheduler.js            # Bull queue + rate limiting
-└── public/
-    ├── index.html                   # Main UI
-    ├── app.js                       # Client-side JavaScript
-    └── styles.css                   # UI styling
-├── prisma/
-│   └── schema.prisma               # Database schema (Contacts, Emails, Settings)
-├── .env.example                    # Template for environment variables
+│   └── utils/
+├── public/                 # Client-side assets
+├── prisma/                 # Database schema
+├── scripts/                # Utility scripts (start.sh, reset-db)
+├── tests/                  # Test scripts
+├── docs/                   # Documentation
+├── .env.example
 └── package.json
-```
 
 ---
 
