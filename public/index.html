@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OutreachPro - Email Outreach Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">O</div>
+          <span class="logo-text">OutreachPro</span>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <!-- Outreach Section -->
+        <div class="nav-section">
+          <div class="nav-section-label">Outreach</div>
+          <li class="nav-item active" data-page="dashboard">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg></span>
+            <span class="nav-label">Dashboard</span>
+          </li>
+          <!-- DISABLED: Auto Find & Manual Outreach - Will work on later -->
+          <!-- <li class="nav-item" data-page="auto-find">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg></span>
+            <span class="nav-label">Auto Find</span>
+          </li>
+          <li class="nav-item" data-page="manual">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg></span>
+            <span class="nav-label">Manual Outreach</span>
+          </li> -->
+          <li class="nav-item" data-page="email-generator">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg></span>
+            <span class="nav-label">Email Generator</span>
+          </li>
+        </div>
+
+        <!-- Manage Section -->
+        <div class="nav-section">
+          <div class="nav-section-label">Manage</div>
+          <li class="nav-item" data-page="queue">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg></span>
+            <span class="nav-label">Email Queue</span>
+          </li>
+          <li class="nav-item" data-page="followups">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 17 4 12 9 7" />
+                <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
+              </svg></span>
+            <span class="nav-label">Follow-ups</span>
+          </li>
+          <li class="nav-item" data-page="contacts">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg></span>
+            <span class="nav-label">Contacts</span>
+          </li>
+          <li class="nav-item" data-page="data">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg></span>
+            <span class="nav-label">Data</span>
+          </li>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="nav-section">
+          <div class="nav-section-label">Settings</div>
+          <li class="nav-item" data-page="reminders">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg></span>
+            <span class="nav-label">Reminders</span>
+          </li>
+          <li class="nav-item" data-page="resumes">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg></span>
+            <span class="nav-label">Resumes</span>
+          </li>
+          <li class="nav-item" data-page="settings">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg></span>
+            <span class="nav-label">Settings</span>
+          </li>
+        </div>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="gmail-status" id="gmail-status">
+          <span class="status-dot disconnected"></span>
+          <span>Gmail: Disconnected</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1 class="page-title" id="page-title">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <div class="daily-progress">
+            <span class="progress-label">Today:</span>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill" style="width: 30%"></div>
+            </div>
+            <span class="progress-text" id="progress-text">12/40</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Page -->
+      <section class="page active" id="page-dashboard">
+        <!-- Stats Cards - Improved layout -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Sent Today</span>
+              <div class="stat-icon sent">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 2L11 13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value" id="stat-sent">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">In Queue</span>
+              <div class="stat-icon queued">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value" id="stat-queued">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Replies</span>
+              <div class="stat-icon replies">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value" id="stat-replies">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Interviews</span>
+              <div class="stat-icon interviews">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value" id="stat-interviews">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <h2>Quick Actions</h2>
+          <div class="action-cards">
+            <!-- DISABLED: Auto Find & Manual Outreach - Will work on later -->
+            <!-- <div class="action-card" onclick="navigateTo('auto-find')">
+              <div class="action-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+              </div>
+              <h3>Auto Find & Reach</h3>
+              <p>Enter company + role, we'll find contacts and write personalized emails</p>
+              <button class="btn btn-primary">Get Started</button>
+            </div>
+            <div class="action-card" onclick="navigateTo('manual')">
+              <div class="action-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+              <h3>Manual Outreach</h3>
+              <p>Reach out to a specific person you already know</p>
+              <button class="btn btn-secondary">Add Contact</button>
+            </div> -->
+            <div class="action-card" onclick="navigateTo('email-generator')">
+              <div class="action-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <h3>Email Generator</h3>
+              <p>Manually enter details and generate a personalized email</p>
+              <button class="btn btn-primary">Create Email</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Warmup Status -->
+        <div class="warmup-card" id="warmup-card">
+          <div class="warmup-header">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                style="margin-right:8px;vertical-align:-3px;">
+                <path d="M23 6l-9.5 9.5-5-5L1 18" />
+                <polyline points="17 6 23 6 23 12" />
+              </svg>
+              Warmup Progress
+            </h3>
+            <span class="warmup-badge">Day <span id="warmup-day">1</span> of 56</span>
+          </div>
+          <div class="warmup-body">
+            <div class="warmup-progress">
+              <div class="warmup-bar">
+                <div class="warmup-fill" id="warmup-fill" style="width: 1.8%"></div>
+              </div>
+              <span class="warmup-text">Current limit: <strong id="current-limit">40</strong> emails/day</span>
+            </div>
+            <p class="warmup-schedule">Full capacity (100/day) reached in ~8 weeks</p>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+          <h2>Recent Activity</h2>
+          <div class="activity-list" id="activity-list">
+            <div class="activity-empty">
+              <p>No recent activity. Start by sending some emails!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Auto Find Page -->
+      <section class="page" id="page-auto-find">
+        <div class="page-header">
+          <h2>🔍 Auto Find & Reach</h2>
+          <p>Enter a company and role, and we'll automatically find relevant contacts and generate personalized emails.
+          </p>
+        </div>
+
+        <form class="auto-find-form" id="auto-find-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="af-company">Company Name *</label>
+              <input type="text" id="af-company" placeholder="e.g., Google, Stripe, Meta" required>
+            </div>
+            <div class="form-group">
+              <label for="af-role">Target Role *</label>
+              <input type="text" id="af-role" placeholder="e.g., Senior Software Engineer" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="af-job-desc">Job Description (optional but recommended)</label>
+            <textarea id="af-job-desc" rows="4"
+              placeholder="Paste the job description here for better personalization..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Select Resume</label>
+            <div class="resume-selector" id="resume-selector-auto">
+              <!-- Populated by JS -->
+              <div class="resume-option selected" data-id="1">
+                <span class="resume-badge">1</span>
+                <span class="resume-name">Software Engineer</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-lg" onclick="findAndScheduleAuto()">
+            🔍 Find & Add to Queue for Review
+          </button>
+        </form>
+
+        <!-- Results -->
+        <div class="auto-find-results" id="auto-find-results" style="display: none;">
+          <h3>Found Contacts</h3>
+          <div class="contacts-found" id="contacts-found">
+            <!-- Populated by JS -->
+          </div>
+          <div class="results-actions">
+            <button class="btn btn-secondary" onclick="previewEmails()">Preview Emails</button>
+            <button class="btn btn-primary" onclick="scheduleAll()">Schedule All for Tomorrow</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manual Outreach Page -->
+      <section class="page" id="page-manual">
+        <div class="page-header">
+          <h2>👤 Manual Outreach</h2>
+          <p>Reach out to a specific person. We'll find their email and generate a personalized message.</p>
+        </div>
+
+        <form class="manual-form" id="manual-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="m-first-name">First Name *</label>
+              <input type="text" id="m-first-name" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label for="m-last-name">Last Name</label>
+              <input type="text" id="m-last-name" placeholder="Doe">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="m-company">Company *</label>
+              <input type="text" id="m-company" placeholder="Google" required>
+            </div>
+            <div class="form-group">
+              <label for="m-their-role">Their Role</label>
+              <input type="text" id="m-their-role" placeholder="Engineering Manager">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="m-linkedin">LinkedIn URL (optional)</label>
+            <input type="url" id="m-linkedin" placeholder="https://linkedin.com/in/johndoe">
+          </div>
+
+          <div class="form-group">
+            <label for="m-target-role">Role You're Applying For *</label>
+            <input type="text" id="m-target-role" placeholder="Senior Software Engineer" required>
+          </div>
+
+          <div class="form-group">
+            <label for="m-job-desc">Job Description (optional)</label>
+            <textarea id="m-job-desc" rows="3" placeholder="Paste relevant job description..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Select Resume</label>
+            <div class="resume-selector" id="resume-selector-manual">
+              <div class="resume-option selected" data-id="1">
+                <span class="resume-badge">1</span>
+                <span class="resume-name">Software Engineer</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-lg" onclick="findAndScheduleManual()">
+            📧 Find & Add to Queue for Review
+          </button>
+        </form>
+
+        <!-- Preview -->
+        <div class="email-preview" id="manual-preview" style="display: none;">
+          <h3>Email Preview</h3>
+          <div class="preview-card">
+            <div class="preview-header">
+              <span class="preview-to" id="preview-to">To: john.doe@google.com</span>
+              <span class="preview-confidence" id="preview-confidence">95% confidence</span>
+            </div>
+            <div class="preview-subject">
+              <strong>Subject:</strong> <span id="preview-subject"></span>
+            </div>
+            <div class="preview-body" id="preview-body"></div>
+            <div class="preview-actions">
+              <button class="btn btn-secondary" onclick="regenerateEmail()">🔄 Regenerate</button>
+              <button class="btn btn-secondary" onclick="editEmail()">✏️ Edit</button>
+              <button class="btn btn-secondary" onclick="reviewEmail()">🔍 AI Review</button>
+              <button class="btn btn-primary" onclick="scheduleEmail()">📅 Schedule</button>
+              <button class="btn btn-success" onclick="sendNow()">📤 Send Now</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Email Generator Page -->
+      <section class="page" id="page-email-generator">
+        <div class="page-header">
+          <h2>✉️ Email Generator</h2>
+          <p id="eg-page-description">Manually enter all details to generate a personalized email. No auto-discovery.
+          </p>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="mode-toggle-container">
+          <div class="mode-toggle" id="email-mode-toggle">
+            <button type="button" class="mode-btn active" data-mode="ai" onclick="setEmailGeneratorMode('ai')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z" />
+                <circle cx="8" cy="14" r="2" />
+                <circle cx="16" cy="14" r="2" />
+              </svg>
+              Generate with AI
+            </button>
+            <button type="button" class="mode-btn" data-mode="manual" onclick="setEmailGeneratorMode('manual')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                <path d="M2 2l7.586 7.586" />
+                <circle cx="11" cy="11" r="2" />
+              </svg>
+              Manual Entry
+            </button>
+          </div>
+        </div>
+
+        <form class="manual-form" id="email-generator-form">
+          <!-- Recipient Email - Always visible -->
+          <div class="form-row">
+            <div class="form-group" style="flex: 1;">
+              <label for="eg-email">Recipient Email Address *</label>
+              <input type="email" id="eg-email" placeholder="recipient@company.com" required>
+            </div>
+            <div class="form-group ai-mode-field" style="flex: 1;">
+              <label for="eg-name">Recipient Name *</label>
+              <input type="text" id="eg-name" placeholder="John Doe">
+            </div>
+          </div>
+
+          <!-- Manual Entry Fields - Subject & Body -->
+          <div id="manual-entry-fields" style="display: none;">
+            <div class="form-group">
+              <label for="eg-subject">Subject Line *</label>
+              <input type="text" id="eg-subject" placeholder="Enter your email subject line...">
+            </div>
+
+            <div class="form-group">
+              <label for="eg-body">Email Content *</label>
+              <textarea id="eg-body" rows="10" placeholder="Write your email content here..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Attach Resume (optional)</label>
+              <div class="resume-selector" id="resume-selector-manual-entry">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Mode Fields -->
+          <div id="ai-mode-fields">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="eg-company">Company Name *</label>
+                <input type="text" id="eg-company" placeholder="Example Corp">
+              </div>
+              <div class="form-group">
+                <label for="eg-their-role">Their Role</label>
+                <input type="text" id="eg-their-role" placeholder="Engineering Manager">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="eg-target-role">Target Role (Role You're Applying For) *</label>
+              <input type="text" id="eg-target-role" placeholder="Senior Software Engineer">
+            </div>
+
+            <div class="form-group">
+              <label for="eg-job-desc">Job Description (optional but recommended)</label>
+              <textarea id="eg-job-desc" rows="4"
+                placeholder="Paste the job description here for better personalization..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Select Resume</label>
+              <div class="resume-selector" id="resume-selector-generator">
+                <div class="resume-option selected" data-id="1">
+                  <span class="resume-badge">1</span>
+                  <span class="resume-name">Software Engineer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-lg" id="eg-submit-btn"
+            onclick="handleEmailGeneratorSubmit()">
+            ✉️ Generate Email &amp; Add to Queue
+          </button>
+        </form>
+      </section>
+
+
+
+
+      <!-- Email Queue Page -->
+      <section class="page" id="page-queue">
+        <div class="page-header">
+          <h2>📋 Email Queue</h2>
+          <p>Manage scheduled and pending emails.</p>
+        </div>
+
+        <div class="queue-filters">
+          <button class="filter-btn active" data-filter="all" onclick="filterQueue('all')">All</button>
+          <button class="filter-btn" data-filter="scheduled" onclick="filterQueue('scheduled')">Scheduled</button>
+          <button class="filter-btn" data-filter="draft" onclick="filterQueue('draft')">Drafts</button>
+          <button class="filter-btn" data-filter="sent" onclick="filterQueue('sent')">Sent</button>
+        </div>
+
+        <div class="queue-list" id="queue-list">
+          <div class="queue-empty">
+            <p>No emails in queue. Start by adding some contacts!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacts Page -->
+      <section class="page" id="page-contacts">
+        <div class="page-header">
+          <h2>👥 Contacts</h2>
+          <p>Manage all your outreach contacts.</p>
+        </div>
+
+        <div class="contacts-toolbar">
+          <input type="search" id="contact-search" placeholder="Search contacts...">
+          <button class="btn btn-primary" onclick="navigateTo('manual')">+ Add Contact</button>
+        </div>
+
+        <div class="contacts-table-wrapper">
+          <table class="contacts-table" id="contacts-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="contacts-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Follow-ups Page -->
+      <section class="page" id="page-followups">
+        <div class="page-header">
+          <h2>🔄 Follow-up Review</h2>
+          <p>Review and approve follow-up emails before they're sent. No email goes out without your approval.</p>
+        </div>
+
+        <div class="followup-actions" style="margin-bottom: 20px;">
+          <button class="btn btn-primary" onclick="generateFollowUps()">🔍 Check for New Follow-ups</button>
+        </div>
+
+        <div class="followup-list" id="followup-list">
+          <div class="followup-empty" style="text-align:center;padding:60px;color:var(--text-muted);">
+            <p>No pending follow-ups. Click "Check for New Follow-ups" to scan for contacts needing follow-up.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reminders Page -->
+      <section class="page" id="page-reminders">
+        <div class="page-header">
+          <h2>🔔 Reminders & Bounce Tracking</h2>
+          <p>6-day reminders to check if emails bounced or went unanswered. Track delivery issues.</p>
+        </div>
+
+        <div class="reminder-actions" style="margin-bottom: 20px;">
+          <button class="btn btn-primary" onclick="createBounceChecks()">🔍 Check for Bounces (6 days)</button>
+        </div>
+
+        <div class="reminder-list" id="reminder-list">
+          <div class="reminder-empty" style="text-align:center;padding:60px;color:var(--text-muted);">
+            <p>No pending reminders. System will auto-create reminders 6 days after sending emails.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resumes Page -->
+      <section class="page" id="page-resumes">
+        <div class="page-header">
+          <h2>📄 Resume Manager</h2>
+          <p>Manage your resume variations for different roles.</p>
+        </div>
+
+        <div class="resumes-grid" id="resumes-grid">
+          <!-- Populated by JS -->
+          <div class="resume-card add-resume" onclick="addResume()">
+            <span class="add-icon">+</span>
+            <span>Add Resume</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Analytics Page -->
+      <section class="page" id="page-data">
+        <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <div>
+            <h2>Email Analytics</h2>
+            <p class="page-description">Track what works to improve your reply rate</p>
+          </div>
+          <button class="btn btn-secondary" onclick="exportAllData()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Export All Data
+          </button>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="analytics-summary">
+          <div class="analytics-card">
+            <div class="analytics-value" id="analytics-total">0</div>
+            <div class="analytics-label">Emails Sent</div>
+          </div>
+          <div class="analytics-card highlight">
+            <div class="analytics-value" id="analytics-reply-rate">0%</div>
+            <div class="analytics-label">Reply Rate</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-value" id="analytics-interviews">0</div>
+            <div class="analytics-label">Interviews</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-value" id="analytics-avg-time">-</div>
+            <div class="analytics-label">Avg Reply Time</div>
+          </div>
+        </div>
+
+        <!-- What's Working Section -->
+        <div class="analytics-section">
+          <h3>What's Working Best</h3>
+          <div class="insights-grid">
+            <div class="insight-card" id="insight-template">
+              <div class="insight-icon">📧</div>
+              <div class="insight-content">
+                <div class="insight-title">Best Template</div>
+                <div class="insight-value" id="best-template-name">-</div>
+                <div class="insight-detail" id="best-template-rate">No data yet</div>
+              </div>
+            </div>
+            <div class="insight-card" id="insight-day">
+              <div class="insight-icon">📅</div>
+              <div class="insight-content">
+                <div class="insight-title">Best Day</div>
+                <div class="insight-value" id="best-day-name">-</div>
+                <div class="insight-detail" id="best-day-rate">No data yet</div>
+              </div>
+            </div>
+            <div class="insight-card" id="insight-time">
+              <div class="insight-icon">⏰</div>
+              <div class="insight-content">
+                <div class="insight-title">Best Time</div>
+                <div class="insight-value" id="best-hour-name">-</div>
+                <div class="insight-detail" id="best-hour-rate">No data yet</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template Performance -->
+        <div class="analytics-section">
+          <h3>Template Performance</h3>
+          <div class="template-stats" id="template-stats">
+            <div class="empty-state">
+              <p>Send some emails to see template performance data</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Records Table -->
+        <div class="analytics-section">
+          <h3>All Email Records</h3>
+          <div class="records-filters">
+            <select id="records-outcome-filter" onchange="loadRecords()">
+              <option value="">All Outcomes</option>
+              <option value="pending">Pending</option>
+              <option value="replied">Replied</option>
+              <option value="interview">Interview</option>
+              <option value="bounced">Bounced</option>
+              <option value="no_reply">No Reply</option>
+            </select>
+            <select id="records-template-filter" onchange="loadRecords()">
+              <option value="">All Templates</option>
+              <option value="quick_question">Quick Question</option>
+              <option value="learning_success">Learning Success</option>
+              <option value="direct_value">Direct Value</option>
+            </select>
+          </div>
+          <div class="records-table-container">
+            <table class="records-table">
+              <thead>
+                <tr>
+                  <th>Date/Time</th>
+                  <th>Company</th>
+                  <th>Template</th>
+                  <th>Outcome</th>
+                  <th>Reply Time</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="records-table-body">
+                <tr>
+                  <td colspan="6" class="empty-cell">No records yet. Start sending emails!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination" id="records-pagination">
+            <!-- Pagination controls -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Page -->
+      <section class="page" id="page-settings">
+        <div class="page-header">
+          <h2>⚙️ Settings</h2>
+          <p>Configure your outreach automation.</p>
+        </div>
+
+        <div class="settings-sections">
+          <!-- Gmail Connection -->
+          <div class="settings-section">
+            <h3>📧 Gmail Connection</h3>
+            <div class="gmail-connection" id="gmail-connection-settings">
+              <p class="connection-status">Not connected</p>
+              <button class="btn btn-primary" onclick="connectGmail()">Connect Gmail</button>
+            </div>
+          </div>
+
+          <!-- Sending Limits -->
+          <div class="settings-section">
+            <h3>📊 Sending Limits</h3>
+            <div class="form-group">
+              <label for="s-daily-limit">Daily Email Limit</label>
+              <input type="number" id="s-daily-limit" value="40" min="10" max="300">
+              <small>Current warmup limit will apply if lower</small>
+            </div>
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="s-warmup-mode" checked>
+                Enable Warmup Mode (recommended)
+              </label>
+              <small>Gradually increase from 40 to 300 emails/day over 8 weeks</small>
+            </div>
+          </div>
+
+          <!-- Business Hours -->
+          <div class="settings-section">
+            <h3>🕐 Business Hours</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="s-start-hour">Start Hour</label>
+                <select id="s-start-hour">
+                  <option value="7">7 AM</option>
+                  <option value="8">8 AM</option>
+                  <option value="9" selected>9 AM</option>
+                  <option value="10">10 AM</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="s-end-hour">End Hour</label>
+                <select id="s-end-hour">
+                  <option value="17">5 PM</option>
+                  <option value="18" selected>6 PM</option>
+                  <option value="19">7 PM</option>
+                  <option value="20">8 PM</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Follow-ups -->
+          <div class="settings-section">
+            <h3>🔄 Auto Follow-ups</h3>
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="s-auto-followup" checked>
+                Enable automatic follow-ups
+              </label>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="s-followup-days">Days before follow-up</label>
+                <input type="number" id="s-followup-days" value="4" min="2" max="14">
+              </div>
+              <div class="form-group">
+                <label for="s-max-followups">Max follow-ups</label>
+                <input type="number" id="s-max-followups" value="3" min="1" max="5">
+              </div>
+            </div>
+          </div>
+
+          <!-- Your Info -->
+          <div class="settings-section">
+            <h3>👤 Your Information</h3>
+            <div class="form-group">
+              <label for="s-your-name">Your Name</label>
+              <input type="text" id="s-your-name" placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label for="s-signature">Email Signature</label>
+              <textarea id="s-signature" rows="3" placeholder="Best regards,
+John Doe
+Software Engineer"></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg" onclick="saveSettings()">Save Settings</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,329 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// CONTACT MODEL - People you're reaching out to
+// ============================================
+model Contact {
+  id              String   @id @default(uuid())
+  name            String
+  firstName       String?
+  lastName        String?
+  company         String
+  companyDomain   String?
+  linkedIn        String?
+  email           String?
+  emailConfidence Int?
+  emailVerified   Boolean  @default(false)
+  emailSource     String?  // smtp-verified, web-discovered, pattern-guessed, manual
+  role            String                              // Their role (e.g., "Engineering Manager")
+  targetRole      String?                             // Role you're applying for
+  jobPostingUrl   String?
+  jobDescription  String?
+  status          String   @default("pending")        // pending, email_found, draft_ready, scheduled, sent, replied, bounced, interview
+  priority        String   @default("normal")         // low, normal, high, critical
+  source          String   @default("manual")         // manual, auto-discovery, import
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  emails          Email[]
+}
+
+// ============================================
+// EMAIL MODEL - Outreach emails
+// ============================================
+model Email {
+  id              String    @id @default(uuid())
+  contactId       String
+  contact         Contact   @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  resumeId        String?                             // Which resume version to attach
+  resume          Resume?   @relation(fields: [resumeId], references: [id])
+  subject         String
+  body            String
+  bodyHtml        String?
+  status          String    @default("draft")         // draft, scheduled, sending, sent, failed, bounced
+  sequence        Int       @default(1)               // 1=first email, 2=first follow-up, etc.
+  scheduledAt     DateTime?
+  sentAt          DateTime?
+  openedAt        DateTime?                           // For tracking (if using tracking pixels)
+  repliedAt       DateTime?
+  errorMessage    String?
+  gmailMessageId  String?                             // Gmail message ID for threading
+  gmailThreadId   String?                             // Gmail thread ID for follow-ups
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  attachments     EmailAttachment[]                   // Additional file attachments (images, PDFs)
+}
+
+// ============================================
+// EMAIL ATTACHMENT MODEL - Additional files (images, PDFs)
+// ============================================
+model EmailAttachment {
+  id          String   @id @default(uuid())
+  emailId     String
+  email       Email    @relation(fields: [emailId], references: [id], onDelete: Cascade)
+  fileName    String                                  // Original filename
+  filePath    String                                  // Path to stored file
+  fileType    String                                  // MIME type (image/jpeg, application/pdf, etc.)
+  fileSize    Int                                     // File size in bytes
+  createdAt   DateTime @default(now())
+}
+
+// ============================================
+// RESUME MODEL - Multiple resume versions
+// ============================================
+model Resume {
+  id          String   @id @default(uuid())
+  name        String                                  // e.g., "Software Engineer", "Data Engineer"
+  description String?                                 // Brief description of what this version is for
+  
+  // PDF Storage
+  pdfPath     String?                                 // Path to stored PDF file
+  pdfFileName String?                                 // Original filename  
+  pdfSize     Int?                                    // File size in bytes
+  
+  // Legacy/Fallback
+  filePath    String?                                 // Deprecated - use pdfPath
+  
+  // Text Content
+  textContent String?                                 // Extracted text for AI personalization
+  
+  isActive    Boolean  @default(true)
+  order       Int      @default(0)                    // Display order (0-6 for 7 resumes)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  emails      Email[]
+}
+
+// ============================================
+// DAILY STATS - Track sending activity
+// ============================================
+model DailyStats {
+  id              String   @id @default(uuid())
+  date            DateTime @unique
+  emailsSent      Int      @default(0)
+  emailsFailed    Int      @default(0)
+  emailsScheduled Int      @default(0)
+  emailsOpened    Int      @default(0)
+  replies         Int      @default(0)
+  bounces         Int      @default(0)
+  interviews      Int      @default(0)
+}
+
+// ============================================
+// SETTINGS - App configuration
+// ============================================
+model Settings {
+  id              String   @id @default("settings")
+  
+  // Email Settings
+  dailyLimit      Int      @default(40)               // Start at 40 for warmup
+  warmupMode      Boolean  @default(true)             // Enable gradual increase
+  warmupDay       Int      @default(1)                // Current warmup day
+  sendStartHour   Int      @default(9)                // Start sending at 9 AM
+  sendEndHour     Int      @default(18)               // Stop at 6 PM
+  minDelay        Int      @default(120000)           // Min delay between emails (ms)
+  maxDelay        Int      @default(300000)           // Max delay between emails (ms)
+  
+  // Follow-up Settings
+  autoFollowUp    Boolean  @default(true)
+  followUpDays    Int      @default(4)                // Days before follow-up
+  maxFollowUps    Int      @default(3)                // Max follow-up emails
+  
+  // Gmail Connection
+  gmailConnected  Boolean  @default(false)
+  gmailEmail      String?
+  
+  // User Info
+  userName        String?
+  userSignature   String?
+  
+  // AI Settings
+  llmPrompt       String?                             // Custom prompt for email generation
+  
+  // Legacy - for backward compatibility
+  resumePath      String?
+  resumeText      String?
+  emailTemplate   String?
+  
+  updatedAt       DateTime @updatedAt
+}
+
+// ============================================
+// CAMPAIGN MODEL - Optional: Group outreach campaigns
+// ============================================
+model Campaign {
+  id          String   @id @default(uuid())
+  name        String                                  // e.g., "FAANG SWE Push December 2024"
+  description String?
+  targetRole  String?                                 // Role targeting in this campaign
+  resumeId    String?                                 // Default resume for this campaign
+  status      String   @default("active")             // active, paused, completed
+  startDate   DateTime @default(now())
+  endDate     DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// EMAIL PATTERN CACHE - Learn from successes
+// ============================================
+model EmailPatternCache {
+  id          String   @id @default(uuid())
+  domain      String   @unique                        // e.g., "google.com"
+  pattern     String                                  // e.g., "firstname.lastname"
+  confirmed   Boolean  @default(false)                // Confirmed via successful delivery
+  confidence  Int      @default(50)
+  examples    String?                                 // JSON array of known emails
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// FOLLOW-UP QUEUE - Review before sending
+// ============================================
+model FollowUp {
+  id            String   @id @default(uuid())
+  contactId     String
+  contactName   String
+  company       String
+  email         String
+  sequence      Int                                   // Which follow-up (2, 3, 4...)
+  subject       String
+  body          String
+  status        String   @default("pending")          // pending, approved, rejected, sent
+  dueDate       DateTime                              // When follow-up was due
+  reviewedAt    DateTime?
+  reviewNotes   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ============================================
+// REMINDERS - 6-day bounce/no-reply reminders
+// ============================================
+model Reminder {
+  id            String   @id @default(uuid())
+  contactId     String
+  emailId       String?
+  type          String                                // bounce_check, no_reply, interview_prep, follow_up_due
+  title         String
+  message       String
+  dueDate       DateTime
+  status        String   @default("pending")          // pending, dismissed, completed
+  priority      String   @default("normal")           // low, normal, high
+  createdAt     DateTime @default(now())
+  completedAt   DateTime?
+}
+
+// ============================================
+// BOUNCE LOG - Track bounced emails
+// ============================================
+model BounceLog {
+  id            String   @id @default(uuid())
+  emailId       String
+  contactId     String
+  emailAddress  String
+  bounceType    String                                // hard, soft, unknown
+  reason        String?                               // bounce reason from server
+  detectedAt    DateTime @default(now())
+  resolved      Boolean  @default(false)
+}
+
+// ============================================
+// EMAIL METRICS - Comprehensive tracking for learning
+// Track everything to improve reply rates
+// ============================================
+model EmailMetrics {
+  id              String    @id @default(uuid())
+  emailId         String    @unique
+  contactId       String
+  
+  // Template & Content
+  templateUsed    String?                             // quick_question, learning_success, direct_value
+  templateReason  String?                             // Why AI chose this template
+  subjectLength   Int?
+  bodyLength      Int?
+  hasLinkedIn     Boolean   @default(false)
+  
+  // Timing
+  sentAt          DateTime?
+  sentHour        Int?                                // 0-23 hour of day
+  sentDayOfWeek   Int?                                // 0=Sunday, 1=Monday, etc.
+  sentWeekOfYear  Int?
+  sentMonth       Int?
+  
+  // Recipient Info
+  recipientRole   String?                             // Their role (PM, Engineer, etc.)
+  recipientLevel  String?                             // junior, senior, manager, director, vp, c-suite
+  companySize     String?                             // startup, mid, enterprise
+  industry        String?                             // tech, finance, healthcare, etc.
+  
+  // Outcomes (updated when events happen)
+  outcome         String    @default("pending")       // pending, no_reply, replied, bounced, interview
+  repliedAt       DateTime?
+  replyTimeHours  Int?                                // Hours until reply
+  bouncedAt       DateTime?
+  interviewAt     DateTime?
+  
+  // Sequence Info
+  sequence        Int       @default(1)               // 1=initial, 2+=follow-up
+  followUpCount   Int       @default(0)               // How many follow-ups sent
+  
+  // AI Generation Details
+  aiConfidence    Int?                                // AI's confidence in email quality
+  specificReasons String?                             // What AI wrote for "specificReasons"
+  recentWin       String?                             // What AI wrote for "recentWin"
+  
+  // User Edits
+  wasEdited       Boolean   @default(false)           // Did user edit before sending?
+  editedSubject   Boolean   @default(false)
+  editedBody      Boolean   @default(false)
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+// ============================================
+// WEEKLY ANALYTICS - Aggregated weekly stats
+// ============================================
+model WeeklyAnalytics {
+  id              String   @id @default(uuid())
+  weekStart       DateTime @unique                    // Start of week (Sunday)
+  
+  // Volume
+  emailsSent      Int      @default(0)
+  emailsScheduled Int      @default(0)
+  
+  // Outcomes
+  replies         Int      @default(0)
+  interviews      Int      @default(0)
+  bounces         Int      @default(0)
+  noReplies       Int      @default(0)
+  
+  // Rates
+  replyRate       Float    @default(0)                // replies / emailsSent * 100
+  interviewRate   Float    @default(0)
+  bounceRate      Float    @default(0)
+  
+  // Best Performers
+  bestTemplate    String?                             // Template with highest reply rate
+  bestHour        Int?                                // Hour with highest reply rate
+  bestDay         Int?                                // Day with highest reply rate
+  
+  // Average Times
+  avgReplyTimeHrs Float?                              // Average hours to get reply
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

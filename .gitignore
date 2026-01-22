@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Environment files (ALL variations)
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# Database files
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+
+# Prisma
+server/db/migrations/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Uploaded files (user content)
+uploads/
+data/resumes/*
+!data/resumes/.gitkeep
+
+# Test output files
+test-*.json
+*-results.json
+
+# Temporary files
+*.tmp
+*.temp

@@ -1,0 +1,98 @@
+import { google } from 'googleapis';
+import nodemailer from 'nodemailer';
+import { readFileSync, existsSync } from 'fs';
+import { basename } from 'path';
+import { config } from '../config/env.js';
+
+// OAuth2 client for Gmail
+const oauth2Client = new google.auth.OAuth2(
+    config.gmail.clientId,
+    config.gmail.clientSecret,
+    config.gmail.redirectUri
+);
+
+/**
+ * Send email via Gmail API
+ */
+export async function sendEmail({ to, subject, body, bodyHtml, resumePath }) {
+    if (!config.gmail.refreshToken) {
+        throw new Error('Gmail not connected. Please connect your Gmail account first.');
+    }
+
+    // Set credentials and refresh
+    oauth2Client.setCredentials({
+        refresh_token: config.gmail.refreshToken,
+    });
+
+    try {
+        // Get fresh access token
+        const { credentials } = await oauth2Client.refreshAccessToken();
+        const accessToken = credentials.access_token;
+
+        // Create nodemailer transport with Gmail OAuth2
+        const transporter = nodemailer.createTransport({
+            host: 'smtp.gmail.com',
+            port: 465,
+            secure: true,
+            auth: {
+                type: 'OAuth2',
+                user: config.user.email,
+                clientId: config.gmail.clientId,
+                clientSecret: config.gmail.clientSecret,
+                refreshToken: config.gmail.refreshToken,
+                accessToken: accessToken,
+            },
+        });
+
+        // Build email options
+        const mailOptions = {
+            from: `${config.user.name} <${config.user.email}>`,
+            to,
+            subject,
+            text: body,
+            html: bodyHtml || body.replace(/\n/g, '<br>'),
+        };
+
+        // Attach resume if provided
+        if (resumePath && existsSync(resumePath)) {
+            mailOptions.attachments = [
+                {
+                    filename: basename(resumePath),
+                    path: resumePath,
+                },
+            ];
+        }
+
+        const result = await transporter.sendMail(mailOptions);
+
+        return {
+            success: true,
+            messageId: result.messageId,
+            accepted: result.accepted,
+            rejected: result.rejected,
+        };
+    } catch (err) {
+        console.error('Send email error:', err);
+        throw new Error(`Failed to send email: ${err.message}`);
+    }
+}
+
+/**
+ * Send a test email to yourself
+ */
+export async function sendTestEmail() {
+    return sendEmail({
+        to: config.user.email,
+        subject: 'Email Manager Test - It Works!',
+        body: `This is a test email from your Email Manager application.
+
+If you received this, your Gmail integration is working correctly!
+
+Sent at: ${new Date().toISOString()}`,
+        bodyHtml: `<p>This is a test email from your <strong>Email Manager</strong> application.</p>
+<p>If you received this, your Gmail integration is working correctly! 🎉</p>
+<p><small>Sent at: ${new Date().toISOString()}</small></p>`,
+    });
+}
+
+export default { sendEmail, sendTestEmail };
